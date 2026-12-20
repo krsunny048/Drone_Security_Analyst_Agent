@@ -1,0 +1,13 @@
+﻿*
+!app.py
+!analyst.py
+!requirements.txt
+!dist/
+!dist/**
+!Dockerfile
+!policies.py
+!vision.py
+!lab.py
+!intelligence.py
+!aerial.py
+!detectors.py

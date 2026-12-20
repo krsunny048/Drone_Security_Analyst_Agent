@@ -1,0 +1,194 @@
+[
+  {
+    "clip": "traffic",
+    "model": "yolox",
+    "tiles": 2,
+    "threshold": 0.2,
+    "sampleFPS": 2,
+    "samples": 48,
+    "uniqueTrackerIDs": 2,
+    "msPerSample": 106.0,
+    "metrics": {
+      "vehicle": {
+        "tp": 3,
+        "fp": 69,
+        "fn": 166,
+        "tracked": 0,
+        "switches": 0,
+        "precision": 0.0417,
+        "recall": 0.0178,
+        "f1": 0.0249
+      },
+      "person": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 924,
+        "tracked": 0,
+        "switches": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "clip": "traffic",
+    "model": "preview",
+    "tiles": 2,
+    "threshold": 0.2,
+    "sampleFPS": 2,
+    "samples": 48,
+    "uniqueTrackerIDs": 13,
+    "msPerSample": 86.4,
+    "metrics": {
+      "vehicle": {
+        "tp": 34,
+        "fp": 351,
+        "fn": 135,
+        "tracked": 5,
+        "switches": 0,
+        "precision": 0.0883,
+        "recall": 0.2012,
+        "f1": 0.1227
+      },
+      "person": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 924,
+        "tracked": 0,
+        "switches": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "clip": "walkway",
+    "model": "yolox",
+    "tiles": 2,
+    "threshold": 0.2,
+    "sampleFPS": 2,
+    "samples": 48,
+    "uniqueTrackerIDs": 0,
+    "msPerSample": 107.0,
+    "metrics": {
+      "vehicle": {
+        "tp": 0,
+        "fp": 15,
+        "fn": 0,
+        "tracked": 0,
+        "switches": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "person": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1054,
+        "tracked": 0,
+        "switches": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "clip": "walkway",
+    "model": "preview",
+    "tiles": 2,
+    "threshold": 0.2,
+    "sampleFPS": 2,
+    "samples": 48,
+    "uniqueTrackerIDs": 15,
+    "msPerSample": 87.5,
+    "metrics": {
+      "vehicle": {
+        "tp": 0,
+        "fp": 703,
+        "fn": 0,
+        "tracked": 0,
+        "switches": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "person": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1054,
+        "tracked": 0,
+        "switches": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "clip": "parking",
+    "model": "yolox",
+    "tiles": 2,
+    "threshold": 0.2,
+    "sampleFPS": 2,
+    "samples": 48,
+    "uniqueTrackerIDs": 1,
+    "msPerSample": 113.5,
+    "metrics": {
+      "vehicle": {
+        "tp": 0,
+        "fp": 22,
+        "fn": 798,
+        "tracked": 0,
+        "switches": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "person": {
+        "tp": 0,
+        "fp": 9,
+        "fn": 299,
+        "tracked": 0,
+        "switches": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "clip": "parking",
+    "model": "preview",
+    "tiles": 2,
+    "threshold": 0.2,
+    "sampleFPS": 2,
+    "samples": 48,
+    "uniqueTrackerIDs": 26,
+    "msPerSample": 86.9,
+    "metrics": {
+      "vehicle": {
+        "tp": 122,
+        "fp": 463,
+        "fn": 676,
+        "tracked": 67,
+        "switches": 4,
+        "precision": 0.2085,
+        "recall": 0.1529,
+        "f1": 0.1764
+      },
+      "person": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 299,
+        "tracked": 0,
+        "switches": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  }
+]

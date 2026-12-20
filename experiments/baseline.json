@@ -1,0 +1,158 @@
+{
+  "config": {
+    "scenario": "night",
+    "dwell": 5,
+    "cooldown": 3,
+    "fps": 5,
+    "stateful": true,
+    "method": "SQL"
+  },
+  "created": 1797753235.8914824,
+  "latencyMs": 0.304,
+  "framesPerSec": 78947,
+  "observations": 22,
+  "distinct": 4,
+  "visits": 5,
+  "expected": 5,
+  "alerts": 2,
+  "thresholds": [
+    {
+      "seconds": 5,
+      "flags": 321,
+      "episodes": 5,
+      "duplicates": 316,
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.6,
+      "recall": 1.0
+    },
+    {
+      "seconds": 30,
+      "flags": 210,
+      "episodes": 4,
+      "duplicates": 206,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0
+    },
+    {
+      "seconds": 60,
+      "flags": 104,
+      "episodes": 3,
+      "duplicates": 101,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "seconds": 120,
+      "flags": 11,
+      "episodes": 1,
+      "duplicates": 10,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.333
+    }
+  ],
+  "sampling": [
+    {
+      "fps": 1,
+      "samples": 30,
+      "missed": 3,
+      "ms": 0.015
+    },
+    {
+      "fps": 5,
+      "samples": 150,
+      "missed": 1,
+      "ms": 0.042
+    },
+    {
+      "fps": 10,
+      "samples": 300,
+      "missed": 0,
+      "ms": 0.082
+    }
+  ],
+  "search": [
+    {
+      "rows": 100,
+      "method": "Scan",
+      "ms": 0.008,
+      "kb": 32,
+      "writesPerSec": 398406,
+      "exact": true
+    },
+    {
+      "rows": 100,
+      "method": "SQL",
+      "ms": 0.006,
+      "kb": 32,
+      "writesPerSec": 398406,
+      "exact": true
+    },
+    {
+      "rows": 100,
+      "method": "FTS5",
+      "ms": 0.008,
+      "kb": 32,
+      "writesPerSec": 398406,
+      "exact": true
+    },
+    {
+      "rows": 1000,
+      "method": "Scan",
+      "ms": 0.065,
+      "kb": 92,
+      "writesPerSec": 475185,
+      "exact": true
+    },
+    {
+      "rows": 1000,
+      "method": "SQL",
+      "ms": 0.065,
+      "kb": 92,
+      "writesPerSec": 475185,
+      "exact": true
+    },
+    {
+      "rows": 1000,
+      "method": "FTS5",
+      "ms": 0.044,
+      "kb": 92,
+      "writesPerSec": 475185,
+      "exact": true
+    },
+    {
+      "rows": 10000,
+      "method": "Scan",
+      "ms": 0.636,
+      "kb": 596,
+      "writesPerSec": 442957,
+      "exact": true
+    },
+    {
+      "rows": 10000,
+      "method": "SQL",
+      "ms": 0.467,
+      "kb": 596,
+      "writesPerSec": 442957,
+      "exact": true
+    },
+    {
+      "rows": 10000,
+      "method": "FTS5",
+      "ms": 0.382,
+      "kb": 596,
+      "writesPerSec": 442957,
+      "exact": true
+    }
+  ]
+}

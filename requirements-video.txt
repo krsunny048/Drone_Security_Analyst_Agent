@@ -1,0 +1,5 @@
+﻿-r requirements.txt
+opencv-python>=4.10,<6
+supervision==0.25.1
+numpy>=1.26,<3
+onnxruntime>=1.20

@@ -1,0 +1,34 @@
+﻿<!doctype html><meta charset="utf-8"><title>Sentinel · Narration studio</title>
+<style>body{font:18px/1.5 system-ui;background:#10181c;color:white;max-width:1200px;margin:3vh auto;padding:20px}h2,button,a{color:#c0fa64}button{background:#273439;padding:10px;border-radius:8px;cursor:pointer}video{width:100%;max-height:55vh}#notes{white-space:pre-wrap}button:disabled{opacity:.5}section{display:grid;grid-template-columns:55% 1fr;gap:24px}</style>
+<h2>Sentinel AI · Narration studio</h2>
+<p>Select Walkthrough-visuals.mp4. Only the video and your voice are recorded. No uploads. Keep this tab visible.</p>
+<input id="pick" type="file" accept="video/mp4"><button id="go" disabled>Record with microphone</button> <button id="stop" disabled>Finish early</button> <a id="save" hidden download="Sentinel-narrated.webm">Download recording</a>
+<p id="state">Ready for your visual track</p>
+<section><video id="v" playsinline muted></video><div id="notes"></div></section>
+<script>
+const cues=NOTES_DATA,el=id=>document.getElementById(id),v=el('v'),go=el('go'),stopBtn=el('stop'),save=el('save'),pick=el('pick'),msg=el('state')
+let rec,mic
+pick.onchange=()=>{if(pick.files[0])v.src=URL.createObjectURL(pick.files[0])}
+v.onloadeddata=()=>{go.disabled=false;el('notes').innerText=cues[0]}
+v.ontimeupdate=()=>{
+ const s=Math.floor(v.currentTime)
+ el('notes').innerText=cues.filter(t=>Number(t[0])*60+Number(t.slice(2,4))<=s).pop()
+ if(rec?.state==='recording')msg.innerText='Recording · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' / 7:00'
+}
+go.onclick=async()=>{
+ go.disabled=pick.disabled=true
+ try{
+ mic=await navigator.mediaDevices.getUserMedia({audio:true})
+ v.currentTime=0
+ const stream=new MediaStream([...v.captureStream().getVideoTracks(),...mic.getAudioTracks()])
+ if(!stream.getVideoTracks().length)throw Error('Video unavailable. Reload Chrome and retry.')
+ const chunks=[]
+ rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8,opus',videoBitsPerSecond:3500000})
+ rec.ondataavailable=e=>chunks.push(e.data)
+ rec.onstop=()=>{save.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));save.hidden=false;msg.innerText='Recording finished. Download and check the audio before sharing.';go.disabled=pick.disabled=false}
+ save.hidden=true;rec.start(1000);stopBtn.disabled=false;await v.play()
+ }catch(e){finish();go.disabled=pick.disabled=false;msg.innerText=e.message}
+}
+function finish(){v.pause();if(rec?.state==='recording')rec.stop();mic?.getTracks().forEach(t=>t.stop());stopBtn.disabled=true}
+v.onended=stopBtn.onclick=finish
+</script>

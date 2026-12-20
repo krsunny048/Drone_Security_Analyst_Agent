@@ -1,0 +1,16 @@
+﻿node_modules/
+__pycache__/
+.pytest_cache/
+*.sqlite*
+shots/
+*.webm
+*.mp4
+*.zip
+.env
+.venv/
+*.wav
+.tracker/
+.testdeps/
+*.onnx
+datasets/raw/
+datasets/videos/
